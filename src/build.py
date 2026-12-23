@@ -1,5 +1,6 @@
 import subprocess,re,os,shutil
 from apps import APPS
+from scene import scene,GOAT
 F='node_modules/@fontsource/'
 L='U+20-7E,U+2019,U+2013,U+B7,U+A9'
 rd=lambda p:open(p,encoding='utf8').read()
@@ -15,15 +16,15 @@ fonts=''.join([face('Cormorant',600,'cormorant/files/cormorant-latin-600-normal.
  face('Alegreya Sans',700,'alegreya-sans/files/alegreya-sans-latin-700-normal.woff2','alegreya-700.woff2','--unicodes='+L),
  face('SVS Han',500,'noto-serif-sc/files/noto-serif-sc-chinese-simplified-500-normal.woff2','han-500.woff2','--text='+han)])
 css=lambda t:t.replace('/*FONTS*/',fonts).replace('/*BASE*/',rd('base.css')).replace('/*SITE*/',rd('site.css'))
-rows='\n'.join(f'<li><div><h3>{a["what"]}</h3><p class="zh">{a["name"]} <span lang="zh-Hans">{a["han"]}</span></p></div><p class="l">{a["row"]}</p><p class="d">{a["on"]}</p><a class="more" href="/apps/{a["id"]}/" aria-label="More about {a["name"]}">More</a></li>' for a in APPS if a['row'])
-wr('../index.html',css(rd('index.html')).replace('/*LIST*/',rows))
+wr('../index.html',css(rd('index.html')).replace('/*SCENE*/',scene(GOAT)))
 wr('../privacy/index.html',css(rd('privacy.html')))
 for i,a in enumerate(APPS):
     n=APPS[(i+1)%len(APPS)];cta=''
     if 'cta' in a: cta=f'<a class="go" href="{a["cta"][0]}">{a["cta"][1]}</a>'
-    if 'btn' in a: cta=f'<button class="go" type="button" id="{a["btn"][0]}">{a["btn"][1]}</button>'
+    if 'dl' in a: cta='<div class="dl">'+''.join(f'<a class="go" href="/get/{f}" download>{t}</a>' for f,t in a['dl'])+'</div>'
+    if 'btn' in a: cta+=f'<button class="alt" type="button" id="{a["btn"][0]}">{a["btn"][1]}</button>'
     p=a.get('pics',[]);m=lambda k,t:t.format(a[k]) if k in a else ''
-    v=dict(a,desc=a['lead'],cta=cta,note=m('note','<p class="nt">{}</p>'),fine=m('fine','\n<p class="fine">{}</p>'),extra=a.get('extra',''),
+    v=dict(a,desc=a['lead'],cta=cta,note=m('note','<p class="nt">{}</p>'),how='\n<section class="how"><h2>Opening it</h2>'+''.join(f'<p>{x}</p>' for x in a['open'])+'</section>' if 'open' in a else '',fine=m('fine','\n<p class="fine">{}</p>'),extra=a.get('extra',''),
       feats='\n'.join(f'<section><h2>{h}</h2><p>{t}</p></section>' for h,t in a['feats']),
       pics=f'\n<div class="pics{" one" if len(p)==1 else ""}">'+''.join(f'<figure><img src="/img/{f}.webp" width="1080" height="810" loading="lazy" alt="{alt}"><figcaption>{c}</figcaption></figure>' for f,alt,c in p)+'</div>' if p else '',
       nid=n['id'],nname=n['name'],nwhat=n['what'][0].lower()+n['what'][1:],

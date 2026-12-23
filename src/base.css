@@ -1,4 +1,4 @@
-:root{color-scheme:light dark;--sky:light-dark(#a9b7c4,#11161c);--sky2:light-dark(#e4e8ea,#33414f);--ink:light-dark(#1a232c,#e8edf1);--ink2:light-dark(#26323d,#c3cdd5);--far:light-dark(#8797a5,#1d2731);--land:light-dark(#0a0d10,#07090b);--panel:#141a20;--foam:#e8edf1;--dim:#a3b0bb;--sun:light-dark(#f4b73b,#f3d08a);--hot:light-dark(#1a232c,#f3d08a)}
+:root{color-scheme:light dark;--sky:light-dark(#c9d2d6,#10151b);--sky2:light-dark(#f3ece0,#3a4854);--ink:light-dark(#1a232c,#e8edf1);--ink2:light-dark(#26323d,#c3cdd5);--far:light-dark(#8797a5,#1d2731);--land:light-dark(#0a0d10,#07090b);--panel:#11171c;--m1:light-dark(#8fa0ab,#33424f);--m2:light-dark(#74889499,#2a3743);--m3:light-dark(#4d5f66,#18222b);--foam:#e8edf1;--dim:#a3b0bb;--sun:light-dark(#f4b73b,#f3d08a);--hot:light-dark(#1a232c,#f3d08a)}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;position:relative;overflow-x:clip;background:var(--land);color:var(--foam);font:400 20px/1.5 "Alegreya Sans",system-ui,sans-serif}
 a{color:inherit}

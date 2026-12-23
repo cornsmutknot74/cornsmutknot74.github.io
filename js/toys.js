@@ -105,7 +105,3 @@ if(document.getElementById('snows')){const bg=still(0,WIN.slice(0,2)),N=430,grou
   if(plow){const v=150*dt;plow.x+=v;plow.go+=v;const e=Math.min(N,(plow.x-6)/3|0);for(let i=Math.max(0,e-8);i<e;i++){plow.load+=ground[i]*.12;ground[i]=Math.min(ground[i],1.5)}if(plow.x>1280+300){plow=null;wait=13}}
   c.drawImage(bg,0,0);tops.forEach(t=>pile(c,t.h,t.x,t.y));pile(c,ground,0,800);if(plow)truck(c,plow);
   c.fillStyle='#fff';for(const f of fs){c.globalAlpha=.55+f.r*.1;c.beginPath();c.arc(f.x,f.y,f.r,0,7);c.fill()}c.globalAlpha=1})}
-// ---- type snow, meow or woof
-let typed='';addEventListener('keydown',e=>{if(e.key.length!==1)return;typed=(typed+e.key.toLowerCase()).slice(-6);
-  if(typed.endsWith('snow'))snow(want?0:420);
-  if(typed.endsWith('woof')||typed.endsWith('meow')){dog=typed.endsWith('woof');cat.style.backgroundImage=`url(/img/${dog?'dog':'neko'}.png)`;if(!on)$('catb').click();else $('catb').textContent=dog?'Call the dog back':'Call the cat back'}});

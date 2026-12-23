@@ -1,32 +1,32 @@
 // ---- the free apps take turns
-{const S=[...document.querySelectorAll('.slides>*')],P=[...document.querySelectorAll('.shots>*')],D=[...document.querySelectorAll('.dot')],b=$('pause');let k=0,play=!calm;
- const show=i=>{k=i;[S,P].forEach(a=>a.forEach((e,j)=>e.classList.toggle('on',j===i)));D.forEach((e,j)=>e.setAttribute('aria-pressed',j===i))};
+{const S=[...document.querySelectorAll('.sl')],D=[...document.querySelectorAll('.dot')],b=$('pause');let k=0,play=!calm;
+ const show=i=>{k=i;S.forEach((e,j)=>e.classList.toggle('on',j===i));D.forEach((e,j)=>e.setAttribute('aria-pressed',j===i))};
  const label=()=>{b.textContent=play?'Pause':'Play'};label();
  D.forEach((e,i)=>e.onclick=()=>{play=false;label();show(i)});b.onclick=()=>{play=!play;label()};
  setInterval(()=>{if(play&&!document.hidden)show((k+1)%S.length)},7000)}
-// ---- if you are reading this you have already found them
-$('xiao').onclick=()=>{const b=$('xiao');b.k=(b.k||0)+1;b.style.transform=b.k%5?`scale(${[1,.72,.5,.32,.18][b.k%5]})`:''};
-$('shan').onclick=()=>$('sky').classList.toggle('up');
-$('gu').onclick=()=>{const r=$('gu').getBoundingClientRect(),s=$('sky').getBoundingClientRect();for(let i=0;i<4;i++)setTimeout(()=>{const e=document.createElement('span');e.className='echo';e.lang='zh-Hans';e.textContent='谷';e.style.left=r.left-s.left+(i%2?26:-26)*i+'px';e.style.top=r.top-s.top+'px';$('sky').append(e);setTimeout(()=>e.remove(),2300)},i*420)};
-let taps=0;$('sun').onclick=()=>{if(++taps===7){taps=0;snow(want>200?0:420)}};
-// ---- the goat: three taps on the title
-{const goat=$('goat'),meh=$('meh'),sky=$('sky');let n=0,t=0,hush=0,ac=null;
- const bleat=()=>{meh.hidden=false;goat.classList.remove('walk');clearTimeout(hush);hush=setTimeout(()=>{meh.hidden=true;goat.classList.add('walk')},1700);
-  if(!ac)return;const c=ac,s=c.currentTime+.05,d=1.15,o=c.createOscillator(),v=c.createOscillator(),vg=c.createGain(),am=c.createGain(),ag=c.createGain(),out=c.createGain();
-  o.type='sawtooth';o.frequency.setValueAtTime(330,s);o.frequency.linearRampToValueAtTime(430,s+.12);o.frequency.linearRampToValueAtTime(340,s+d);
-  v.frequency.value=9;vg.gain.value=26;v.connect(vg);vg.connect(o.frequency);am.gain.value=.6;ag.gain.value=.4;v.connect(ag);ag.connect(am.gain);
-  out.gain.setValueAtTime(0,s);out.gain.linearRampToValueAtTime(.16,s+.06);out.gain.setValueAtTime(.16,s+d-.3);out.gain.linearRampToValueAtTime(0,s+d);
-  for(const[f,q]of[[750,5],[1750,7],[2600,8]]){const b=c.createBiquadFilter();b.type='bandpass';b.frequency.value=f;b.Q.value=q;o.connect(b);b.connect(am)}
-  am.connect(out);out.connect(c.destination);o.start(s);v.start(s);o.stop(s+d);v.stop(s+d)};
- // u runs 0 to 2 along the two curves of the far hill
- const place=u=>{const W=sky.clientWidth,g=goat.style;
-  if(W<760){g.left=u/2*(W+100)-20+'px';g.bottom=sky.clientHeight-($('title').getBoundingClientRect().bottom-sky.getBoundingClientRect().top+108)+'px';g.transform='none';return} // on a phone the hill is behind the screenshot
-  const P=u<1?[[0,60],[180,75],[340,212],[500,212]]:[[500,212],[660,212],[830,60],[1000,30]],h=sky.classList.contains('up')?1.45:1;
-  const at=(t,k)=>{const m=1-t;return m*m*m*P[0][k]+3*m*m*t*P[1][k]+3*m*t*t*P[2][k]+t*t*t*P[3][k]},X=t=>at(t,0)/1000*W,Y=t=>(300-at(t,1))*1.1*h;
-  const t=u<1?u:u-1,a=Math.atan2(Y(t+.02)-Y(t-.02),X(t+.02)-X(t-.02));g.left=X(t)+'px';g.bottom=Y(t)-4+'px';g.transform=`rotate(${-a*.8}rad)`};
- $('title').onclick=()=>{if(!goat.hidden){bleat();return}clearTimeout(t);t=setTimeout(()=>{n=0},2000);if(++n<3)return;n=0;
+// ---- scrolling: panels slide in and settle, and the hills drift apart. With Reduce Motion on, the panels still stack but nothing else moves
+if(!calm){const P=[...document.querySelectorAll('.panel')],after=document.querySelector('.house'),L=[...document.querySelectorAll('#valley [data-s]')];let due=false;const c=x=>Math.max(0,Math.min(1,x));
+ const run=()=>{due=false;const H=innerHeight,T=P.map(p=>p.getBoundingClientRect().top);T.push(after.getBoundingClientRect().top);
+  P.forEach((p,i)=>{const e=c(1-T[i]/H);p.style.setProperty('--p',1-(1-e)*(1-e));p.style.setProperty('--q',c(1-T[i+1]/H))});
+  if(scrollY<H)L.forEach(l=>{l.style.transform=`translateY(${scrollY*l.dataset.s}px)`})};
+ const ask=()=>{if(!due){due=true;requestAnimationFrame(run)}};addEventListener('scroll',ask,{passive:true});addEventListener('resize',ask);run()}
+// ---- if you are reading this you have already found the goat: three taps on the title
+function bleat(c,to,vol){const s=c.currentTime+.04,d=1.05+Math.random()*.3,k=.94+Math.random()*.14,G=v=>{const g=c.createGain();g.gain.value=v;return g};
+ const o=c.createOscillator(),f=o.frequency;o.type='sawtooth';f.setValueAtTime(300*k,s);f.linearRampToValueAtTime(455*k,s+.13);f.linearRampToValueAtTime(410*k,s+d*.7);f.linearRampToValueAtTime(290*k,s+d);
+ const v=c.createOscillator(),vf=G(34),va=G(.46),am=G(.54);v.frequency.setValueAtTime(7.5,s);v.frequency.linearRampToValueAtTime(10.5,s+d);v.connect(vf);vf.connect(f);v.connect(va);va.connect(am.gain);
+ const mix=G(1);for(const[hz,q,g]of[[680,2.2,1],[1750,4,1.5],[2650,5,1.1],[3600,5,.5]]){const b=c.createBiquadFilter(),h=G(g);b.type='bandpass';b.frequency.setValueAtTime(hz*.55,s);b.frequency.linearRampToValueAtTime(hz,s+.16);b.Q.value=q;o.connect(b);b.connect(h);h.connect(mix)}
+ const sh=c.createWaveShaper(),N=257,cu=new Float32Array(N);for(let i=0;i<N;i++)cu[i]=Math.tanh(3.2*(i/(N-1)*2-1));sh.curve=cu;
+ const env=G(0),e=env.gain;e.setValueAtTime(0,s);e.linearRampToValueAtTime(vol*.35,s+.05);e.linearRampToValueAtTime(vol,s+.16);e.setValueAtTime(vol,s+d*.72);e.linearRampToValueAtTime(0,s+d);
+ mix.connect(am);am.connect(sh);sh.connect(env);env.connect(to);o.start(s);v.start(s);o.stop(s+d);v.stop(s+d)}
+{const goat=$('goat'),meh=$('meh'),svg=$('valley'),ridge=$('ridge');let n=0,t=0,hush=0,ac=null,out=false;const len=ridge.getTotalLength();
+ const speak=vol=>{if(ac)bleat(ac,ac.destination,vol);if(vol<.5)return;meh.style.display='';goat.classList.remove('walk');clearTimeout(hush);hush=setTimeout(()=>{meh.style.display='none';goat.classList.add('walk')},1700)};
+ const put=l=>{const p=ridge.getPointAtLength(l),a=ridge.getPointAtLength(Math.max(0,l-8)),b=ridge.getPointAtLength(Math.min(len,l+8));goat.setAttribute('transform',`translate(${p.x} ${p.y+2}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*46}) translate(-42 -66)`);return p.x};
+ const at=x=>{let a=0,b=len;for(let i=0;i<24;i++){const m=(a+b)/2;if(ridge.getPointAtLength(m).x<x)a=m;else b=m}return a};
+ goat.onclick=()=>speak(.8);
+ $('title').onclick=()=>{if(out){speak(.8);return}clearTimeout(t);t=setTimeout(()=>{n=0},2000);if(++n<3)return;n=0;
   try{ac=ac||new AudioContext();ac.resume()}catch(e){}
-  goat.hidden=false;goat.classList.add('walk');
-  if(calm){place(1);bleat();setTimeout(()=>{goat.hidden=true},3500);return}
-  let u=-.04,last=0,hold=0,said=false;place(u);
-  const go=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;if(hold>0)hold-=dt;else u+=dt*.16;if(!said&&u>=.86){said=true;hold=2.2;bleat()}place(u);if(u>2.05){goat.hidden=true;return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
+  out=true;goat.style.display='';goat.classList.add('walk');
+  if(calm){put(at(800));speak(.8);setTimeout(()=>{goat.style.display='none';out=false},3800);return}
+  const half=svg.clientWidth/2/Math.max(svg.clientWidth/1600,svg.clientHeight/520),x0=Math.max(0,800-half-50),x1=Math.min(1600,800+half+50);
+  let l=at(x0),last=0,hold=0,said=false;put(l);speak(.3); // one from far off, then one in person
+  const go=now=>{const dt=Math.min(.05,(now-last)/1000||0);last=now;if(hold>0)hold-=dt;else l+=dt*(half<500?85:170);const x=put(l);if(!said&&x>=775){said=true;hold=2.1;speak(.8)}if(x>=x1-1||l>=len){goat.style.display='none';out=false;return}requestAnimationFrame(go)};requestAnimationFrame(go)}}
