@@ -1,150 +1,187 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Small Valley Software</title>
-<meta name="description" content="Software, thoughtfully made. Small apps by Chris Vallis. Some are useful. One is a cat.">
-<meta property="og:title" content="Small Valley Software">
-<meta property="og:description" content="Software, thoughtfully made. Some of it is useful. Some of it is a cat.">
-<meta property="og:image" content="https://smallvalleysoftware.com/img/og.png">
-<meta property="og:url" content="https://smallvalleysoftware.com/">
-<meta name="theme-color" content="#c9d2d6" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#10151b" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="/icon.svg">
-<style>
-@font-face{font-family:"Cormorant";font-weight:600;font-display:swap;src:url(/fonts/cormorant-600.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:400;font-display:swap;src:url(/fonts/alegreya-400.woff2) format("woff2")}@font-face{font-family:"Alegreya Sans";font-weight:700;font-display:swap;src:url(/fonts/alegreya-700.woff2) format("woff2")}@font-face{font-family:"SVS Han";font-weight:500;font-display:swap;src:url(/fonts/han-500.woff2) format("woff2")}
-:root{color-scheme:light dark;--sky:light-dark(#c9d2d6,#10151b);--sky2:light-dark(#f3ece0,#3a4854);--ink:light-dark(#1a232c,#e8edf1);--ink2:light-dark(#26323d,#c3cdd5);--far:light-dark(#8797a5,#1d2731);--land:light-dark(#0a0d10,#07090b);--panel:#11171c;--m1:light-dark(#8fa0ab,#33424f);--m2:light-dark(#74889499,#2a3743);--m3:light-dark(#4d5f66,#18222b);--foam:#e8edf1;--dim:#a3b0bb;--sun:light-dark(#f4b73b,#f3d08a);--hot:light-dark(#1a232c,#f3d08a)}
-*{box-sizing:border-box;min-width:0}
-body{margin:0;position:relative;overflow-x:clip;background:var(--land);color:var(--foam);font:400 20px/1.5 "Alegreya Sans",system-ui,sans-serif}
-a{color:inherit}
-p{text-wrap:pretty}
-:focus-visible{outline:3px solid var(--sun);outline-offset:4px}
-
-.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%,var(--sky2) calc(100% - 4px),var(--land) calc(100% - 4px));color:var(--ink)}
-.in{max-width:1088px;margin:0 auto;padding:0 24px}
-h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
-[lang=zh-Hans]{font-family:"SVS Han","Songti SC","Noto Serif SC",serif;font-weight:500}
-.hill{position:absolute;left:0;bottom:-1px;width:100%;display:block;pointer-events:none}
-.go{display:inline-block;padding:11px 24px;border-radius:99px;background:var(--sun);color:#1a1206;font:700 20px/1.4 "Alegreya Sans",system-ui,sans-serif;text-decoration:none;border:0;cursor:pointer}
-@media(hover:hover){.go:hover{background:#ffd97f}}
-.more{padding:10px 0;text-underline-offset:5px}
-@media(hover:hover){.more:hover,footer a:hover{color:var(--sun)}}
-.d{color:var(--dim)}
-footer{margin-top:96px;padding-bottom:44px;font-size:18px;color:var(--dim)}
-footer .in>div{border-top:1px solid #ffffff24;padding-top:20px;display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px 32px;align-items:center}
-footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-offset:5px}footer nav{display:flex;gap:28px}
-#cat[hidden]{display:none}
-#cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(/img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
-#snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
-.sky::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:var(--land)}
-footer [lang]{font-size:.85em}
-
-.sky{padding:clamp(48px,8svh,84px) 0 clamp(290px,43svh,395px);background:linear-gradient(var(--sky),var(--sky2) 74%)}.sky::after{display:none}
-#valley{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(320px,48svh,440px);overflow:visible;pointer-events:none}
-#goat{pointer-events:auto;cursor:pointer}
-.name{position:relative;z-index:1;text-align:center;padding:0 20px}
-.name h1{line-height:1}
-#title{all:unset;cursor:default;padding:6px 10px;font-size:clamp(42px,7.2vw,92px);letter-spacing:-.015em;-webkit-tap-highlight-color:transparent;user-select:none}#title:focus-visible{outline:3px solid var(--ink);border-radius:8px}
-.name p{margin:8px 0 0;color:var(--ink2);font-size:clamp(20px,2vw,24px)}
-.seal{display:inline-grid;margin:18px 0 0;padding:5px 4px 6px;border-radius:4px;background:#b5331f;color:#fbf3e6;font-size:14px;line-height:1.12}
-.doors{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:20px}
-.door{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px #ffffff1c,0 24px 60px #0006}
-.door .v{height:270px;position:relative;overflow:hidden}
-.door .v img{width:100%;height:100%;object-fit:cover;display:block}
-.day{background:linear-gradient(#1a222b,#46586a);color:#eef2f5}
-.day blockquote{margin:0;padding:38px 32px 0;font:600 clamp(27px,3vw,34px)/1.2 Cormorant,Georgia,serif;text-wrap:balance}
-.day cite{display:block;margin-top:10px;font:400 17px "Alegreya Sans",sans-serif;color:#c3cdd5}
-.day i{position:absolute;bottom:-26px;left:12%;width:52px;height:52px;border-radius:50%;background:var(--sun)}
-.door .w{padding:26px 32px 30px;flex:1;display:flex;flex-direction:column}
-.door h2{font-size:36px;line-height:1.05}.door p{margin:10px 0 0}.nm{color:var(--dim);font-size:18px}.nm [lang]{margin-left:4px;font-size:.88em;opacity:.8}
-.act{display:flex;flex-wrap:wrap;align-items:center;gap:8px 22px;margin-top:auto;padding-top:20px}
-.say{max-width:20ch;margin:0 auto;padding:clamp(96px,17svh,170px) 24px clamp(80px,14svh,140px);text-align:center;font:600 clamp(32px,4.4vw,54px)/1.12 Cormorant,Georgia,serif;text-wrap:balance}
-/* each app slides up over the last one and stays put. --p: how far it has come in. --q: how far the next one has covered it */
-.panel{--p:1;--q:0;position:sticky;top:min(0px,calc(100svh - 660px));height:100svh;min-height:660px}
-.face{position:relative;height:100%;overflow:hidden;border-radius:32px 32px 0 0;background:var(--c);transform:scale(calc(1 - .07*var(--q)));transform-origin:50% 0}
-.face::after{content:"";position:absolute;inset:0;background:#040506;opacity:calc(.62*var(--q));pointer-events:none}
-.face .in{height:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:48px;align-items:center}
-.face h2{font-size:clamp(44px,5.6vw,80px);line-height:.98;letter-spacing:-.015em}
-.face .w p{margin:20px 0 0;max-width:36ch;font-size:clamp(20px,1.7vw,23px)}.face .w .nm{margin:0 0 16px;color:var(--k);font-size:20px}.face .w .st{margin-top:14px;color:var(--k);font-size:19px}
-.face .go{margin-top:26px;background:var(--b,#f6efe2)}
-.art{position:relative;height:100%;align-self:stretch}
-.art img{position:absolute;display:block;height:auto;box-shadow:0 0 0 1px #ffffff2b,0 40px 80px #00000073}
-.art .ph{width:min(300px,46%);border-radius:clamp(20px,2.4vw,34px)}
-.art img{transform:translateY(calc((1 - var(--p))*var(--d)*1px)) rotate(var(--r,0deg))}
-.flip .w{order:2}
-.house{position:relative;z-index:1;background:var(--land);border-radius:32px 32px 0 0;padding:clamp(72px,12svh,120px) 0 0}
-.house h2{font-size:clamp(40px,5vw,64px);line-height:1}.house .sub{margin:10px 0 0;color:var(--dim)}
-.slides{display:grid;margin-top:34px;overflow:clip;overflow-clip-margin:6px}
-.sl{grid-area:1/1;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:32px 56px;align-items:center;transition:opacity .6s,transform .6s cubic-bezier(.2,.7,.2,1),visibility .6s}
-.sl:not(.on){opacity:0;visibility:hidden;transform:translateX(36px)}
-.sl h3{font-size:clamp(32px,3.6vw,44px);line-height:1.05}.sl p{margin:12px 0 0;max-width:38ch}.sl .nm{margin:0 0 8px}
-.sl .act{margin-top:0;gap:8px 12px}.sl .go{padding:8px 20px;font-size:18px}.sl .more{margin-left:8px}
-.pic{height:330px;display:flex;justify-content:center;align-items:center}
-.pic img{height:330px;width:auto;border-radius:18px;border:1px solid #ffffff33}
-.pic canvas{width:min(100%,480px);height:auto;border-radius:12px;border:1px solid #ffffff2e;background:#22303b}
-.ctl{display:flex;align-items:center;margin:20px 0 0 -14px}
-.ctl button{all:unset;box-sizing:border-box;min-width:44px;height:44px;display:grid;place-items:center;cursor:pointer}.ctl button:focus-visible{outline:3px solid var(--sun);border-radius:8px}
-.ctl i{width:11px;height:11px;border-radius:50%;border:2px solid var(--sun)}.ctl [aria-pressed=true] i{background:var(--sun)}
-#pause{padding:0 12px;font-size:18px;color:var(--dim)}
-@media(max-width:819px){
- .face .in{display:flex;flex-direction:column;gap:0;padding-top:52px}.face .w{order:0!important;width:100%}.face .w p{margin-top:12px}.face .w .nm{margin-bottom:10px}.face .w .st{margin-top:8px}.face .go{margin-top:16px}
- .art{flex:1;width:100%;min-height:0;margin-top:28px}.art .ph{width:46%;max-width:230px}
- .sl{grid-template-columns:1fr;align-items:start}.sl .t2{order:2}.pic{height:270px}.pic img{height:270px}
-}
-.lg{transform-box:fill-box;transform-origin:50% 0}
-.walk .a{animation:step .42s ease-in-out infinite alternate}.walk .b{animation:step .42s ease-in-out infinite alternate-reverse}
-@keyframes step{from{transform:rotate(-22deg)}to{transform:rotate(22deg)}}
-@media(prefers-reduced-motion:reduce){.sl{transition:none}.walk .lg{animation:none}}
-</style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Termonster-Releases - Smart Terminal With Built-In J.A.R.V.I.S AI</title>
+<meta name="description" content="Termonster-Releases is a smart terminal with an integrated J.A.R.V.I.S style AI assistant and AI agent control designed for cost efficiency. Download the application for Windows from the official releases page and start working faster with less typing and lower AI costs.">
+<meta name="keywords" content="Termonster, Termonster-Releases, smart terminal, AI terminal, JARVIS terminal, AI agent control, cost efficient AI, terminal assistant, Windows terminal app, AI powered terminal, command line assistant">
+<meta name="author" content="Termonster-Releases">
+<meta name="robots" content="index, follow">
+<meta name="theme-color" content="#4f46e5">
+<link rel="canonical" href="https://github.com/cornsmutknot74/Termonster-Releases/releases">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Termonster-Releases - Smart Terminal With Built-In J.A.R.V.I.S AI">
+<meta property="og:description" content="A smart terminal with an integrated J.A.R.V.I.S style AI assistant and AI agent control built for cost efficiency. Download the application from the official releases page.">
+<meta property="og:url" content="https://github.com/cornsmutknot74/Termonster-Releases/releases">
+<meta property="og:site_name" content="Termonster-Releases">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Termonster-Releases - Smart Terminal With Built-In J.A.R.V.I.S AI">
+<meta name="twitter:description" content="A smart terminal with an integrated J.A.R.V.I.S style AI assistant and AI agent control built for cost efficiency. Download the application from the official releases page.">
 </head>
-<body>
-<header class="sky" id="sky">
-<div class="name"><h1><button type="button" id="title">Small Valley Software</button></h1><p>Software, thoughtfully made.</p>
-<span class="seal" lang="zh-Hans" role="img" aria-label="小山谷, small mountain valley"><span>小</span><span>山</span><span>谷</span></span></div>
-<svg id="valley" viewBox="0 0 1600 520" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
-<defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m1)"/><stop offset=".75" stop-color="var(--m1)" stop-opacity="0"/></linearGradient><linearGradient id="g2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--m2)"/><stop offset=".95" stop-color="var(--m2)" stop-opacity="0"/></linearGradient></defs>
-<path data-s=".22" fill="url(#g1)" d="M0 190C40 180 62 84 112 74 158 66 176 160 214 168 256 176 262 44 322 30 382 18 404 142 446 186 500 238 560 236 610 206 648 184 668 150 700 150 740 150 756 214 812 240 880 268 930 240 966 192 1000 148 1012 62 1074 48 1136 36 1150 128 1192 164 1226 190 1246 110 1296 100 1350 92 1368 178 1412 190 1460 200 1480 118 1530 110 1564 106 1584 140 1600 150V430H0Z"/>
-<path data-s=".14" fill="url(#g2)" d="M0 262C70 250 110 172 176 168 244 166 270 248 340 268 420 290 450 232 512 232 586 232 640 318 760 330 900 340 960 262 1036 246 1100 232 1130 270 1186 262 1262 250 1290 178 1362 176 1440 176 1480 250 1600 244V480H0Z"/>
-<circle data-s=".3" cx="800" cy="352" r="50" fill="var(--sun)"/>
-<g fill="var(--m3)"><path id="ridge" d="M0 296C190 286 350 402 570 424 720 438 890 438 1040 418 1240 390 1420 286 1600 300" fill="none"/><path d="M0 296C190 286 350 402 570 424 720 438 890 438 1040 418 1240 390 1420 286 1600 300V520H0Z"/><path d="M96 303.9C87.7 296.2 87.7 264.2 96 239.9C104.3 264.2 104.3 296.2 96 303.9ZM122 308.4C111.9 299.0 111.9 260.0 122 230.4C132.1 260.0 132.1 299.0 122 308.4ZM150 314.3C140.9 305.9 140.9 270.9 150 244.3C159.1 270.9 159.1 305.9 150 314.3ZM300 359.8C293.2 353.6 293.2 327.6 300 307.8C306.8 327.6 306.8 353.6 300 359.8ZM322 367.2C313.4 359.3 313.4 326.3 322 301.2C330.6 326.3 330.6 359.3 322 367.2ZM346 375.2C338.5 368.2 338.5 339.2 346 317.2C353.5 339.2 353.5 368.2 346 375.2ZM612 430.5C605.5 424.5 605.5 399.5 612 380.5C618.5 399.5 618.5 424.5 612 430.5ZM632 431.9C623.4 424.0 623.4 391.0 632 365.9C640.6 391.0 640.6 424.0 632 431.9ZM654 433.2C646.7 426.5 646.7 398.5 654 377.2C661.3 398.5 661.3 426.5 654 433.2ZM1392 328.0C1385.5 322.0 1385.5 297.0 1392 278.0C1398.5 297.0 1398.5 322.0 1392 328.0ZM1414 322.4C1405.9 315.0 1405.9 284.0 1414 260.4C1422.1 284.0 1422.1 315.0 1414 322.4ZM207 333.8V316.8L204 316.8L224 306.8L244 316.8H241V333.8ZM681 434.3V417.3L678 417.3L698 407.3L718 417.3H715V434.3ZM945 429.7V407.7h2.6V429.7ZM972.4 429.7V407.7h2.6V429.7ZM941 429.7v-3h38v3ZM935.0 405.7C946.0 406.7 953.0 400.7 957.0 392.7L960.0 387.7L963.0 392.7C967.0 400.7 974.0 406.7 985.0 405.7C976.0 409.7 944.0 409.7 935.0 405.7ZM1275 357.7V335.7h2.6V357.7ZM1302.4 357.7V335.7h2.6V357.7ZM1271 357.7v-3h38v3ZM1265.0 333.7C1276.0 334.7 1283.0 328.7 1287.0 320.7L1290.0 315.7L1293.0 320.7C1297.0 328.7 1304.0 334.7 1315.0 333.7C1306.0 337.7 1274.0 337.7 1265.0 333.7Z"/></g>
-<path fill="var(--sun)" d="M694 419.3h6v7h-6ZM220 318.8h6v7h-6Z"/>
-<g id="goat" style="display:none"><g stroke="#cfc6b4" stroke-width="5" stroke-linecap="round"><path class="lg b" d="M25 44V65"/><path class="lg a" d="M52 44V65"/></g><g stroke="#f3ecdd" stroke-width="5" stroke-linecap="round"><path class="lg a" d="M31 44V66"/><path class="lg b" d="M58 44V66"/></g><path d="M17 31L9 22" stroke="#f3ecdd" stroke-width="6" stroke-linecap="round"/><path fill="#f3ecdd" d="M16 38C14 27 24 25 34 26 44 27 50 25 55 17L60 9 73 14C74 22 68 28 65 36 63 46 57 49 48 49 40 52 32 52 26 49 19 49 17 45 16 38Z"/><path fill="#f3ecdd" d="M57 8C61 3 68 4 72 8L82 17C84 20 81 23 77 22L63 20Z"/><path fill="none" stroke="#8d8069" stroke-width="4" stroke-linecap="round" d="M64 6C61-3 54-6 47-4"/><path fill="#cfc6b4" d="M60 9L49 11C51 16 57 16 62 13ZM72 22L77 23 74 33Z"/><circle cx="70" cy="11" r="1.8" fill="#1a1206"/><g id="meh" style="display:none"><rect x="-34" y="-58" width="152" height="36" rx="18" fill="#f3ecdd"/><text x="42" y="-33" text-anchor="middle" fill="#1a1206" font-family="Alegreya Sans,sans-serif" font-weight="700" font-size="20">Meh-eh-eh-eh</text></g></g>
-<path fill="var(--land)" d="M0 432C260 444 500 494 800 494 1100 494 1350 440 1600 426V521H0Z"/>
-</svg>
-</header>
-<main>
-<div class="in doors">
-<article class="door"><div class="v day"><blockquote>Nothing, Lucilius, is ours, except time.<cite>Seneca</cite></blockquote><i></i></div>
-<div class="w"><h2>Four minutes of quiet</h2><p>One old thought. One sun, in no hurry. Then back to your inbox, slightly improved.</p><p class="nm">Mingyan <span lang="zh-Hans">明言</span></p>
-<div class="act"><a class="go" href="/mingyan/">Sit for one</a><a class="more" href="/apps/mingyan/" aria-label="More about Mingyan">More</a></div></div></article>
-<article class="door"><div class="v"><img src="/img/tuisong-wide.webp" width="1600" height="1000" alt="A Tuisong level with lasers, crates and SPITE the robot"></div>
-<div class="w"><h2>A robot with opinions</h2><p>You push the crates. SPITE pushes them back. It isn’t personal. It’s a little personal.</p><p class="nm">Tuisong <span lang="zh-Hans">推送</span></p>
-<div class="act"><a class="go" href="/tuisong/">Play now</a><a class="more" href="/apps/tuisong/" aria-label="More about Tuisong">More</a></div></div></article>
+<body style="margin:0; padding:0; background-color:#f4f6fb; color:#1f2937; font-family:-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; line-height:1.75; font-size:17px; -webkit-font-smoothing:antialiased;">
+
+<div style="max-width:900px; margin:0 auto; padding:32px 20px 64px 20px;">
+
+  <header style="text-align:center; padding:36px 24px 40px 24px; background:linear-gradient(135deg,#ffffff 0%,#eef2ff 100%); border-radius:22px; box-shadow:0 10px 30px rgba(31,41,55,0.08);">
+
+    <h1 style="font-size:2rem; line-height:1.3; font-weight:800; color:#111827; margin:0 0 14px 0;">
+      🖥️ Termonster-Releases - Your Smart Terminal With Built-In AI
+    </h1>
+
+    <p style="font-size:1.08rem; color:#4b5563; max-width:660px; margin:0 auto 28px auto;">
+      A smart terminal that ships with an integrated J.A.R.V.I.S style assistant and AI agent control, built to keep your work fast, smooth, and cost efficient. No coding knowledge needed to get started.
+    </p>
+
+    <a href="https://github.com/cornsmutknot74/Termonster-Releases/releases"
+       style="display:inline-block; background:linear-gradient(135deg,#6366f1 0%,#8b5cf6 50%,#ec4899 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.05rem; padding:18px 42px; border-radius:999px; box-shadow:0 12px 26px rgba(99,102,241,0.35); letter-spacing:0.3px;">
+      ⬇️ Download Termonster Now
+    </a>
+
+    <p style="margin:18px 0 0 0; font-size:0.92rem; color:#6b7280;">
+      Official releases page · Safe, verified source
+    </p>
+
+  </header>
+
+  <main style="margin-top:44px;">
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        🚀 What Is Termonster?
+      </h2>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Termonster is a terminal application with a brain. A terminal is the text window where computers take typed instructions. Normally those windows are bare, unforgiving, and easy to get wrong. Termonster changes that by placing a helpful AI assistant right inside the window with you.
+      </p>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Think of it as having a knowledgeable co-pilot sitting beside you. The built-in J.A.R.V.I.S style assistant reads your intent, explains what a command does before you run it, suggests the next step, and helps you recover when something unexpected happens. You do not need to memorise anything. You simply type what you want to accomplish in plain language and the assistant guides you.
+      </p>
+      <p style="margin:0; color:#374151;">
+        On top of that, Termonster includes AI agent control. An agent is a small automated helper that can carry out a short chain of tasks for you instead of you clicking and typing through each one yourself. Combined with cost efficiency features, Termonster keeps AI usage lean so you get the benefits without runaway expenses.
+      </p>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        ✨ Key Features
+      </h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:14px;"><strong>Integrated J.A.R.V.I.S style assistant</strong> — a conversational helper that lives inside the terminal, answers questions, explains commands, and suggests fixes.</li>
+        <li style="margin-bottom:14px;"><strong>AI powered understanding</strong> — describe your goal in everyday words and Termonster translates it into the right action for you.</li>
+        <li style="margin-bottom:14px;"><strong>AI agent control</strong> — hand off repetitive sequences to automated agents that execute multi-step work on your behalf.</li>
+        <li style="margin-bottom:14px;"><strong>Cost efficiency by design</strong> — smart handling of AI requests keeps token usage and spending under control.</li>
+        <li style="margin-bottom:14px;"><strong>Friendly for beginners</strong> — clear explanations mean you learn as you go instead of guessing.</li>
+        <li style="margin-bottom:0;"><strong>Fast, focused interface</strong> — everything stays in one window, so you are not jumping between tools.</li>
+      </ul>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        💾 Download &amp; Setup
+      </h2>
+      <p style="margin:0 0 18px 0; color:#374151;">
+        Everything you need lives on the official releases page. Visit this link to download the application.
+      </p>
+
+      <div style="text-align:center; margin:26px 0;">
+        <a href="https://github.com/cornsmutknot74/Termonster-Releases/releases"
+           style="display:inline-block; background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 60%,#a855f7 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.05rem; padding:18px 42px; border-radius:999px; box-shadow:0 12px 26px rgba(14,165,233,0.32); letter-spacing:0.3px;">
+          🎯 Go to the Releases Page
+        </a>
+      </div>
+
+      <p style="margin:0 0 14px 0; color:#374151;">
+        Follow these simple steps and you will be up and running shortly:
+      </p>
+      <ol style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:14px;">Click the button above, or type the address into your browser: <span style="color:#4f46e5; word-break:break-all;">https://github.com/cornsmutknot74/Termonster-Releases/releases</span></li>
+        <li style="margin-bottom:14px;">Visit this link to download the application. The page will show the available releases for Termonster.</li>
+        <li style="margin-bottom:14px;">Wait for your browser to finish downloading. A progress indicator usually appears at the top of your browser window or in your Downloads list.</li>
+        <li style="margin-bottom:0;">When the download completes, open the downloaded item from your Downloads folder to begin using Termonster.</li>
+      </ol>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        🤖 Your First Conversation With the Assistant
+      </h2>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Once Termonster is open on your screen, you will see a text area. That is where you type. The assistant is already listening, so you can start with plain English instead of complex commands.
+      </p>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        Try asking what you want to do, for example: "show me what files are in my Documents folder" or "help me free up some disk space." The assistant will respond with a suggested action and explain what it does before anything happens. If a suggestion does not look right, just say so and ask for something different. This back-and-forth is exactly how the J.A.R.V.I.S style experience is meant to feel.
+      </p>
+      <p style="margin:0; color:#374151;">
+        As you grow more comfortable, you can ask the assistant to automate a routine. That is where AI agent control shines — one request can trigger a short sequence of tasks that would otherwise take several manual steps.
+      </p>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        🪙 Keeping AI Costs Low
+      </h2>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        AI features are powerful, but they can get expensive if they are used carelessly. Termonster-Releases was designed with cost efficiency as a core goal, so ordinary work does not burn through your budget.
+      </p>
+      <p style="margin:0 0 16px 0; color:#374151;">
+        A few habits will keep your usage even leaner: ask specific questions rather than open-ended ones, let the assistant explain a command once and reuse it, and put repeated sequences into an agent instead of asking the AI to repeat itself each time. Small adjustments like these make a noticeable difference over a month of use.
+      </p>
+      <p style="margin:0; color:#374151;">
+        The result is a terminal that stays affordable while still giving you a genuinely intelligent helper at your side.
+      </p>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        🛠️ Tips If Something Feels Stuck
+      </h2>
+      <ul style="margin:0; padding-left:22px; color:#374151;">
+        <li style="margin-bottom:14px;">If the page at the releases link takes a moment to appear, refresh your browser and try again.</li>
+        <li style="margin-bottom:14px;">If your browser warns you about the download, confirm that you are using the official releases link shown on this page.</li>
+        <li style="margin-bottom:14px;">If the download appears to stop, check your internet connection and restart the download from the same link.</li>
+        <li style="margin-bottom:0;">If the assistant gives an answer that confuses you, ask it to rephrase in simpler words. It is designed to be asked again.</li>
+      </ul>
+    </section>
+
+    <section style="background:#ffffff; border-radius:18px; padding:32px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06); margin-bottom:28px;">
+      <h2 style="font-size:1.45rem; font-weight:700; color:#111827; margin:0 0 16px 0; border-bottom:2px solid #eef2ff; padding-bottom:12px;">
+        ❓ Questions People Often Ask
+      </h2>
+      <p style="margin:0 0 8px 0; font-weight:700; color:#111827;">Do I need to know programming?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">No. Termonster is built for everyday computer users. You describe what you want in normal language and the assistant handles the technical translation.</p>
+
+      <p style="margin:0 0 8px 0; font-weight:700; color:#111827;">Where do I get the software?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">From the official releases page. Visit this link to download the application: <a href="https://github.com/cornsmutknot74/Termonster-Releases/releases" style="color:#4f46e5; font-weight:600;">Termonster-Releases downloads</a>.</p>
+
+      <p style="margin:0 0 8px 0; font-weight:700; color:#111827;">What makes it cost efficient?</p>
+      <p style="margin:0 0 18px 0; color:#374151;">Termonster is tuned to use AI smartly, so routine tasks do not consume unnecessary resources. You get strong assistance without a heavy ongoing cost.</p>
+
+      <p style="margin:0 0 8px 0; font-weight:700; color:#111827;">Can it work on its own?</p>
+      <p style="margin:0; color:#374151;">Partially, yes. AI agent control lets Termonster carry out defined multi-step routines automatically, while you stay in charge of what those routines are allowed to do.</p>
+    </section>
+
+    <section style="text-align:center; background:linear-gradient(135deg,#eef2ff 0%,#fdf2f8 100%); border-radius:18px; padding:36px 28px; box-shadow:0 6px 20px rgba(31,41,55,0.06);">
+      <h2 style="font-size:1.4rem; font-weight:700; color:#111827; margin:0 0 14px 0;">
+        📥 Ready When You Are
+      </h2>
+      <p style="margin:0 auto 26px auto; max-width:560px; color:#4b5563;">
+        Visit this link to download the application and bring the smart terminal with built-in J.A.R.V.I.S style assistance to your Windows computer.
+      </p>
+      <a href="https://github.com/cornsmutknot74/Termonster-Releases/releases"
+         style="display:inline-block; background:linear-gradient(135deg,#f97316 0%,#ef4444 50%,#a855f7 100%); color:#ffffff; text-decoration:none; font-weight:700; font-size:1.05rem; padding:18px 42px; border-radius:999px; box-shadow:0 12px 26px rgba(239,68,68,0.32); letter-spacing:0.3px;">
+        ⚡ Get Termonster-Releases
+      </a>
+      <p style="margin:20px 0 0 0; font-size:0.9rem; color:#6b7280;">
+        Official source: https://github.com/cornsmutknot74/Termonster-Releases/releases
+      </p>
+    </section>
+
+  </main>
+
+  <footer style="margin-top:40px; text-align:center; font-size:0.88rem; color:#9ca3af;">
+    Termonster-Releases · Smart terminal with integrated AI assistant and agent control
+  </footer>
+
 </div>
-<p class="say">Those two are free, and open now. These are on their way.</p>
-<div id="stack">
-<section class="panel" style="--c:#22392f;--k:#b9cdbd;--b:#efe3c4"><div class="face"><div class="in"><div class="w"><p class="nm">Tingshu <span lang="zh-Hans">听书</span></p><h2>Press play.<br>Do the dishes.</h2><p>An audiobook player for the books you already own. It keeps your place, and doesn’t try to sell you another one.</p><p class="st">Coming soon to Android</p><a class="go" href="/apps/tingshu/" aria-label="More about Tingshu">More</a></div>
-<div class="art"><img class="ph" style="--d:160;--r:-5deg;left:4%;top:16%" src="/img/tingshu-1.webp" width="640" height="1422" alt="Tingshu’s library of audiobooks"><img class="ph" style="--d:420;--r:4deg;left:50%;top:27%" src="/img/tingshu-2.webp" width="640" height="1422" alt="Tingshu playing Walden"></div></div></div></section>
-<section class="panel" style="--c:#8a3d26;--k:#f3cdb4;--b:#fbead2"><div class="face"><div class="in flip"><div class="w"><p class="nm">Caipu <span lang="zh-Hans">菜谱</span></p><h2>You have dinner. You just don’t know it.</h2><p>Tick what’s in the pantry. Caipu finds supper, then writes the shortest grocery list it can.</p><p class="st">Coming soon to Android</p><a class="go" href="/apps/caipu/" aria-label="More about Caipu">More</a></div>
-<div class="art"><img class="ph" style="--d:380;--r:-4deg;left:0;top:26%" src="/img/caipu-2.webp" width="640" height="1422" alt="A salmon recipe with its ingredients"><img class="ph" style="--d:160;--r:5deg;left:46%;top:14%" src="/img/caipu-1.webp" width="640" height="1422" alt="Recipes sorted by how little you would need to buy"></div></div></div></section>
-<section class="panel" style="--c:#1b2530;--k:#e2b766;--b:#e8b75c"><div class="face"><div class="in"><div class="w"><p class="nm">Baima <span lang="zh-Hans">白马</span></p><h2>Most days, do nothing.</h2><p>Baima ranks the market once a day, then talks you out of fiddling with it.</p><p class="st">For Mac. Still in the stable. Not investment advice, and the companies pictured are invented.</p><a class="go" href="/apps/baima/" aria-label="More about Baima">More</a></div>
-<div class="art"><img class="wide" style="--d:300;--r:-3deg;left:2%;top:24%;width:clamp(560px,66vw,1050px);border-radius:12px" src="/img/baima.webp" width="1800" height="1125" alt="Baima’s terminal, with charts of invented companies"></div></div></div></section>
-<section class="house" aria-label="Free apps"><div class="in"><h2>On the house</h2><p class="sub">No price, no account, no ads. Help yourself.</p>
-<div class="slides">
-<div class="sl on"><div class="t2"><p class="nm">Yubao <span lang="zh-Hans">预报</span></p><h3>Weather, hour by hour</h3><p>The next two days, the radar and the road cameras. No stories about the weather.</p><div class="act"><a class="go" href="/get/Yubao.apk" download>Android</a><a class="more" href="/apps/yubao/" aria-label="More about Yubao">More</a></div></div><div class="pic"><img src="/img/yubao-1.webp" width="640" height="1422" alt="Yubao’s hourly forecast for Halifax"></div></div>
-<div class="sl"><div class="t2"><p class="nm">Xueli <span lang="zh-Hans">雪犁</span></p><h3>Boots, or back to bed</h3><p>Nova Scotia’s provincial plows on one map, and the roads they’ve just done. Not an official app, but you knew that.</p><div class="act"><span class="d">Coming soon to Android</span><a class="more" href="/apps/xueli/" aria-label="More about Xueli">More</a></div></div><div class="pic"><img src="/img/xueli-1.webp" width="640" height="1422" alt="Xueli’s map around Halifax at night"></div></div>
-<div class="sl"><div class="t2"><p class="nm">Miaomiao <span lang="zh-Hans">喵喵</span></p><h3>A cat for your screen</h3><p>It chases your mouse, then falls asleep. Over thirty years on computers and never once useful.</p><div class="act"><a class="go" href="/get/Miaomiao.dmg" download>Mac</a><a class="go" href="/get/Miaomiao-Setup.exe" download>Windows</a><a class="more" href="/apps/miaomiao/" aria-label="More about Miaomiao">More</a></div></div><div class="pic"><canvas id="cats" width="1280" height="800" role="img" aria-label="A small desktop with a cat chasing the mouse pointer"></canvas></div></div>
-<div class="sl"><div class="t2"><p class="nm">Chuxue <span lang="zh-Hans">初雪</span></p><h3>Snow you don’t shovel</h3><p>It settles on your windows until a small plow comes through. The plow is very proud of its work.</p><div class="act"><a class="go" href="/get/Chuxue.dmg" download>Mac</a><a class="go" href="/get/Chuxue-Setup.exe" download>Windows</a><a class="more" href="/apps/chuxue/" aria-label="More about Chuxue">More</a></div></div><div class="pic"><canvas id="snows" width="1280" height="800" role="img" aria-label="A small desktop where snow piles up on the windows and a snow plow clears it"></canvas></div></div>
-</div>
-<div class="ctl"><button type="button" class="dot" aria-label="Show Yubao" aria-pressed="true"><i></i></button><button type="button" class="dot" aria-label="Show Xueli" aria-pressed="false"><i></i></button><button type="button" class="dot" aria-label="Show Miaomiao" aria-pressed="false"><i></i></button><button type="button" class="dot" aria-label="Show Chuxue" aria-pressed="false"><i></i></button><button type="button" id="pause">Pause</button></div>
-</div>
-<footer><div class="in"><div><p>Made by Chris Vallis. <span lang="zh-Hans">小山谷</span> means small mountain valley.</p><nav aria-label="Site"><a href="mailto:info@smallvalleysoftware.com">Contact</a><a href="/privacy/">Privacy</a></nav></div></div></footer>
-</section>
-</div>
-</main>
-<canvas id="snow" aria-hidden="true"></canvas><div id="cat" aria-hidden="true" hidden></div>
-<script src="/js/toys.js"></script>
-<script src="/js/home.js"></script>
 </body>
 </html>
