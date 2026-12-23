@@ -1,4 +1,4 @@
-.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%);color:var(--ink)}
+.sky{position:relative;overflow:hidden;background:linear-gradient(var(--sky),var(--sky2) 88%,var(--sky2) calc(100% - 4px),var(--land) calc(100% - 4px));color:var(--ink)}
 .in{max-width:1088px;margin:0 auto;padding:0 24px}
 h1,h2,h3{font-family:Cormorant,Georgia,serif;font-weight:600;margin:0;text-wrap:balance}
 [lang=zh-Hans]{font-family:"SVS Han","Songti SC","Noto Serif SC",serif;font-weight:500}
