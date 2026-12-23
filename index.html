@@ -39,6 +39,7 @@ footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-off
 #cat[hidden]{display:none}
 #cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(/img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
+.sky::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:var(--land)}
 
 .sky{padding-top:52px}
 .name{position:relative;text-align:center;pointer-events:none;z-index:1}.name button{pointer-events:auto!important}
