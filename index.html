@@ -38,8 +38,9 @@ footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-off
 #cat{position:absolute;left:0;top:0;width:32px;height:32px;margin:0;z-index:5;pointer-events:none;image-rendering:pixelated;background:url(/img/neko.png) -160px 0/1024px 32px no-repeat;transform-origin:50% 100%}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:6}
 .sky::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:6px;background:var(--land)}
+footer [lang]{font-size:.85em}
 
-.sky{padding:clamp(48px,8svh,84px) 0 clamp(300px,44svh,400px);background:linear-gradient(var(--sky),var(--sky2) 74%)}.sky::after{display:none}
+.sky{padding:clamp(48px,8svh,84px) 0 clamp(290px,43svh,395px);background:linear-gradient(var(--sky),var(--sky2) 74%)}.sky::after{display:none}
 #valley{position:absolute;left:0;bottom:-1px;width:100%;height:clamp(320px,48svh,440px);overflow:visible;pointer-events:none}
 #goat{pointer-events:auto;cursor:pointer}
 .name{position:relative;z-index:1;text-align:center;padding:0 20px}
@@ -47,7 +48,7 @@ footer p{margin:0}footer a{display:inline-block;padding:8px 0;text-underline-off
 #title{all:unset;cursor:default;padding:6px 10px;font-size:clamp(42px,7.2vw,92px);letter-spacing:-.015em;-webkit-tap-highlight-color:transparent;user-select:none}#title:focus-visible{outline:3px solid var(--ink);border-radius:8px}
 .name p{margin:8px 0 0;color:var(--ink2);font-size:clamp(20px,2vw,24px)}
 .seal{display:inline-grid;margin:18px 0 0;padding:5px 4px 6px;border-radius:4px;background:#b5331f;color:#fbf3e6;font-size:14px;line-height:1.12}
-.doors{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:-56px}
+.doors{position:relative;z-index:2;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:28px;margin-top:20px}
 .door{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--panel);box-shadow:0 0 0 1px #ffffff1c,0 24px 60px #0006}
 .door .v{height:270px;position:relative;overflow:hidden}
 .door .v img{width:100%;height:100%;object-fit:cover;display:block}
